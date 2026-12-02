@@ -156,6 +156,9 @@ public class AccueilView {
 
         // -- Bouton Utilisateur --
         JButton btnUtilisateur = new JButton("Gestion des Utilisateurs");
+        if (Login. =! "Super administrateur") {
+        	
+        }
         btnUtilisateur.setVisible("Super administrateur".equals(Login.roleConnecte));
         btnUtilisateur.setFont(new Font("SansSerif", Font.BOLD, 14));
         btnUtilisateur.setPreferredSize(new Dimension(220, 42));

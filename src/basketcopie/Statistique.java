@@ -111,6 +111,10 @@ public class Statistique {
         return lignes;
     }
 
+    /**
+     * Récupération de toutes les Moyennes Par Joueur dans une Liste
+     * @return lignes
+     */
     public static List<Object[]> getMoyennesParJoueur() {
         List<Object[]> lignes = new ArrayList<>();
         String sql = "SELECT j.prenom, j.nom, COUNT(s.idMatch) AS nbMatchs, "
@@ -143,6 +147,9 @@ public class Statistique {
         return lignes;
     }
 
+    /**
+     * @return
+     */
     public static List<Object[]> getMeilleurJoueurParMatch() {
         List<Object[]> lignes = new ArrayList<>();
         String sql = "SELECT s.idMatch, m.adversaire, m.date, j.prenom, j.nom, s.point, s.rebonds, s.passe, "

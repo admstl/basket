@@ -65,10 +65,9 @@ public class DetailJoueurView {
         lblPhoto.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY, 2));
         lblPhoto.setHorizontalAlignment(SwingConstants.CENTER);
 
-        // Chargement sécurisé depuis src/images/ (ex: /images/1.jpg)
+        // Chargement sécurisé depuis src/images/ (ex: /1.jpg)
         String cheminImage = joueurActuel.getIdJoueur() + ".jpg";
         URL imageUrl = getClass().getResource(cheminImage);
-
         if (imageUrl != null) {
             ImageIcon iconOriginal = new ImageIcon(imageUrl);
             Image imageRedimensionnee = iconOriginal.getImage().getScaledInstance(150, 200, Image.SCALE_SMOOTH);
