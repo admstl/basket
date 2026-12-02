@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<matchs>
+    <match>
+        <MatchID>1</MatchID>
+        <Adversaire>Chicago Bulls</Adversaire>
+        <Date>2026-11-11</Date>
+        <Lieu>Exterieur</Lieu>
+        <Resultat>Victoire</Resultat>
+        <DiffScore>+5</DiffScore>
+    </match>
+    <match>
+        <MatchID>2</MatchID>
+        <Adversaire>Phoenix Suns</Adversaire>
+        <Date>2026-11-09</Date>
+        <Lieu>Exterieur</Lieu>
+        <Resultat>Victoire</Resultat>
+        <DiffScore>+26</DiffScore>
+    </match>
+    <match>
+        <MatchID>3</MatchID>
+        <Adversaire>Portland Trail Blazers</Adversaire>
+        <Date>2026-11-07</Date>
+        <Lieu>Exterieur</Lieu>
+        <Resultat>Victoire</Resultat>
+        <DiffScore>+22</DiffScore>
+    </match>
+</matchs>

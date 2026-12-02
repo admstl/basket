@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<equipe>
+    <joueur>
+        <Nom>Wembanyama</Nom>
+        <Prenom>Victor</Prenom>
+        <Age>22</Age>
+        <Poids>95</Poids>
+        <Taille>224</Taille>
+    </joueur>
+    <joueur>
+        <Nom>Fox</Nom>
+        <Prenom>De'Aaron</Prenom>
+        <Age>28</Age>
+        <Poids>83</Poids>
+        <Taille>191</Taille>
+    </joueur>
+    <joueur>
+        <Nom>Castle</Nom>
+        <Prenom>Stephon</Prenom>
+        <Age>22</Age>
+        <Poids>95</Poids>
+        <Taille>198</Taille>
+    </joueur>
+    <joueur>
+        <Nom>Harper</Nom>
+        <Prenom>Dylan</Prenom>
+        <Age>21</Age>
+        <Poids>97</Poids>
+        <Taille>198</Taille>
+    </joueur>
+    <joueur>
+        <Nom>Champagnie</Nom>
+        <Prenom>Julian</Prenom>
+        <Age>25</Age>
+        <Poids>93</Poids>
+        <Taille>198</Taille>
+    </joueur>
+</equipe>

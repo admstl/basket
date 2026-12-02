@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<stats>
+    <MatchID>2</MatchID>
+    <joueurs>
+        <stat>
+            <Nom>Wembanyama</Nom>
+            <TdJeu>28</TdJeu>
+            <Points>40</Points>
+            <Rebonds>11</Rebonds>
+            <Passes>3</Passes>
+        </stat>
+        <stat>
+            <Nom>Fox</Nom>
+            <TdJeu>27</TdJeu>
+            <Points>15</Points>
+            <Rebonds>9</Rebonds>
+            <Passes>6</Passes>
+        </stat>
+        <stat>
+            <Nom>Castle</Nom>
+            <TdJeu>26</TdJeu>
+            <Points>4</Points>
+            <Rebonds>7</Rebonds>
+            <Passes>7</Passes>
+        </stat>
+        <stat>
+            <Nom>Harper</Nom>
+            <TdJeu>26</TdJeu>
+            <Points>17</Points>
+            <Rebonds>5</Rebonds>
+            <Passes>4</Passes>
+        </stat>
+        <stat>
+            <Nom>Champagnie</Nom>
+            <TdJeu>25</TdJeu>
+            <Points>11</Points>
+            <Rebonds>3</Rebonds>
+            <Passes>2</Passes>
+        </stat>
+    </joueurs>
+</stats>
