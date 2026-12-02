@@ -20,7 +20,7 @@ import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 import javax.swing.UIManager;
 
-import basketcopie.Login;
+import basketcopie.Utilisateur;
 
 public class AccueilView {
 
@@ -87,7 +87,7 @@ public class AccueilView {
         GridBagLayout gbl_centerPanel = new GridBagLayout();
         centerPanel.setLayout(gbl_centerPanel);
 
-        JLabel lblNewLabel = new JLabel("Connecté en tant que : " + Login.roleConnecte);
+        JLabel lblNewLabel = new JLabel("Connecté en tant que : " + Utilisateur.getRoleConnecte());
         GridBagConstraints gbc_lblNewLabel = new GridBagConstraints();
         gbc_lblNewLabel.insets = new Insets(0, 0, 10, 0);
         gbc_lblNewLabel.gridx = 0;
@@ -156,10 +156,7 @@ public class AccueilView {
 
         // -- Bouton Utilisateur --
         JButton btnUtilisateur = new JButton("Gestion des Utilisateurs");
-        if (Login. =! "Super administrateur") {
-        	
-        }
-        btnUtilisateur.setVisible("Super administrateur".equals(Login.roleConnecte));
+        btnUtilisateur.setVisible(Utilisateur.getIdRoleConnecte() == 1);
         btnUtilisateur.setFont(new Font("SansSerif", Font.BOLD, 14));
         btnUtilisateur.setPreferredSize(new Dimension(220, 42));
         btnUtilisateur.setBackground(new Color(192, 192, 192));
@@ -167,7 +164,6 @@ public class AccueilView {
         btnUtilisateur.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         btnUtilisateur.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                // Décommente les 2 lignes ci-dessous une fois ta page UtilisateurView créée :
                 UtilisateurView.main(null);
                 frame.dispose();
             }

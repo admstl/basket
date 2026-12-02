@@ -24,6 +24,7 @@ import javax.swing.SwingConstants;
 import javax.swing.UIManager;
 
 import basketcopie.Joueur;
+import basketcopie.Utilisateur;
 
 public class JoueurView {
 
@@ -128,6 +129,7 @@ public class JoueurView {
 
         // -- Bouton Ajouter --
         JButton btnAjouter = new JButton("Ajouter");
+        btnAjouter.setVisible(Utilisateur.getIdRoleConnecte() == 1);
         btnAjouter.setFont(new Font("SansSerif", Font.BOLD, 12));
         btnAjouter.setPreferredSize(new Dimension(100, 35));
         btnAjouter.setBackground(new Color(192, 192, 192));

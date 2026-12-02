@@ -17,27 +17,29 @@ public class Utilisateur {
     private int idRole;
     private String libelleRole;
 
+    // Utilisateur actuellement connecté (null si personne)
+    private static Utilisateur utilisateurConnecte = null;
 
- public Utilisateur(String nomUser, String prenomUser, String login, String mdp, int idRole) {
-     this.nomUser = nomUser;
-     this.prenomUser = prenomUser;
-     this.login = login;
-     this.mdp = mdp;
-     this.idRole = idRole;
- }
+    public Utilisateur(String nomUser, String prenomUser, String login, String mdp, int idRole) {
+        this.nomUser = nomUser;
+        this.prenomUser = prenomUser;
+        this.login = login;
+        this.mdp = mdp;
+        this.idRole = idRole;
+    }
 
- public Utilisateur(int idUser, String nomUser, String prenomUser, String login, String mdp, int idRole, String libelleRole) {
-     this.idUser = idUser;
-     this.nomUser = nomUser;
-     this.prenomUser = prenomUser;
-     this.login = login;
-     this.mdp = mdp;
-     this.idRole = idRole;
-     this.libelleRole = libelleRole;
- }
+    public Utilisateur(int idUser, String nomUser, String prenomUser, String login, String mdp, int idRole, String libelleRole) {
+        this.idUser = idUser;
+        this.nomUser = nomUser;
+        this.prenomUser = prenomUser;
+        this.login = login;
+        this.mdp = mdp;
+        this.idRole = idRole;
+        this.libelleRole = libelleRole;
+    }
 
- 	public int getIdUser() { return idUser; }
- 	public void setIdUser(int idUser) { this.idUser = idUser; }
+    public int getIdUser() { return idUser; }
+    public void setIdUser(int idUser) { this.idUser = idUser; }
 
     public String getNomUser() { return nomUser; }
     public void setNomUser(String nomUser) { this.nomUser = nomUser; }
@@ -57,8 +59,76 @@ public class Utilisateur {
     public String getLibelleRole() { return libelleRole; }
     public void setLibelleRole(String libelleRole) { this.libelleRole = libelleRole; }
 
+    // ===================== CONNEXION / RÔLES =====================
+
     /**
-     * @return
+     * Vérifie le login et le mdp en base. Si c'est bon, l'utilisateur est mémorisé comme connecté.
+     * @param login
+     *      login entré par l'utilisateur
+     * @param mdp
+     *      mdp entré par l'utilisateur
+     * @return true si la connexion est réussie, false sinon
+     */
+    public static boolean verifConnexion(String login, String mdp) {
+        String sql = "SELECT u.idUser, u.nomUser, u.prenomUser, u.login, u.mdp, u.idrole, r.libelle "
+                   + "FROM user u "
+                   + "INNER JOIN role r ON u.idrole = r.idrole "
+                   + "WHERE u.login = ? AND u.mdp = ?";
+        try (PreparedStatement ps = AccesBd.getInstance().prepareStatement(sql)) {
+            ps.setString(1, login);
+            ps.setString(2, mdp);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    utilisateurConnecte = new Utilisateur(
+                        rs.getInt("idUser"),
+                        rs.getString("nomUser"),
+                        rs.getString("prenomUser"),
+                        rs.getString("login"),
+                        rs.getString("mdp"),
+                        rs.getInt("idrole"),
+                        rs.getString("libelle")
+                    );
+                    return true;
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+
+    /**
+     * @return l'utilisateur connecté (ou null)
+     */
+    public static Utilisateur getUtilisateurConnecte() {
+        return utilisateurConnecte;
+    }
+
+    /**
+     * @return le libellé du rôle de l'utilisateur connecté (ou null)
+     */
+    public static String getRoleConnecte() {
+        return utilisateurConnecte == null ? null : utilisateurConnecte.getLibelleRole();
+    }
+
+    /**
+     * @return l'id du rôle de l'utilisateur connecté (0 si personne)
+     */
+    public static int getIdRoleConnecte() {
+        return utilisateurConnecte == null ? 0 : utilisateurConnecte.getIdRole();
+    }
+
+    /**
+     * Déconnecte l'utilisateur
+     */
+    public static void deconnecter() {
+        utilisateurConnecte = null;
+    }
+
+    // ===================== CRUD =====================
+
+    /**
+     * @return la liste de tous les utilisateurs
      */
     public static List<Utilisateur> getTousLesUtilisateurs() {
         List<Utilisateur> listeUsers = new ArrayList<>();
@@ -89,20 +159,20 @@ public class Utilisateur {
     }
 
     /**
-     * Ajout d'un utilisateur 
+     * Ajout d'un utilisateur
      * @param u
      * @return
      */
     public static boolean ajouterUtilisateur(Utilisateur u) {
-    	String sql = "INSERT INTO user (nomUser, prenomUser, login, mdp, idrole) VALUES (?, ?, ?, ?, ?)";
-    	try (PreparedStatement ps = AccesBd.getInstance().prepareStatement(sql)) {
-    	    ps.setString(1, u.getNomUser());
-    	    ps.setString(2, u.getPrenomUser());
-    	    ps.setString(3, u.getLogin());
-    	    ps.setString(4, u.getMdp());
-    	    ps.setInt(5, u.getIdRole());
-    	    return ps.executeUpdate() > 0;
-    	} catch (SQLException e) {
+        String sql = "INSERT INTO user (nomUser, prenomUser, login, mdp, idrole) VALUES (?, ?, ?, ?, ?)";
+        try (PreparedStatement ps = AccesBd.getInstance().prepareStatement(sql)) {
+            ps.setString(1, u.getNomUser());
+            ps.setString(2, u.getPrenomUser());
+            ps.setString(3, u.getLogin());
+            ps.setString(4, u.getMdp());
+            ps.setInt(5, u.getIdRole());
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
             e.printStackTrace();
             return false;
         }
@@ -111,7 +181,7 @@ public class Utilisateur {
     /**
      * Supprimer un utilisateur en bdd
      * @param idUser
-     * 		Choix de l'idUser a supprimer
+     *      Choix de l'idUser a supprimer
      * @return
      */
     public static boolean supprimerUtilisateur(int idUser) {
@@ -124,10 +194,11 @@ public class Utilisateur {
             return false;
         }
     }
+
     /**
-     * Méthode permettant de modifier les information de utilisateur en bdd
+     * Méthode permettant de modifier les informations d'un utilisateur en bdd
      * @param u
-     * 		Attend en paramètre les informations d'utilisateur
+     *      Attend en paramètre les informations d'utilisateur
      * @return
      */
     public static boolean modifierUtilisateur(Utilisateur u) {

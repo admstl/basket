@@ -24,6 +24,7 @@ import javax.swing.SwingConstants;
 import javax.swing.UIManager;
 
 import basketcopie.Matchs;
+import basketcopie.Utilisateur;
 
 public class MatchView {
 
@@ -129,6 +130,7 @@ public class MatchView {
 
         // -- Bouton Ajouter match --
         JButton btnAjouterMatch = new JButton("Ajouter match");
+        btnAjouterMatch.setVisible(Utilisateur.getIdRoleConnecte() == 1 || Utilisateur.getIdRoleConnecte() == 2);
         btnAjouterMatch.setFont(new Font("SansSerif", Font.BOLD, 12));
         btnAjouterMatch.setPreferredSize(new Dimension(130, 35));
         btnAjouterMatch.setBackground(new Color(192, 192, 192));
