@@ -13,7 +13,8 @@ public class AccesBd {
 			{// chargement du driver, librairie mysql connector liée au projet
 				Class.forName("com.mysql.jdbc.Driver");
 				// connexion utilisateur root ou changer avec votre code utilisateur
-				con=DriverManager.getConnection(Parametre.getUrl(),"root","");
+				// con=DriverManager.getConnection(Parametre.getUrl(),"root","");
+				con=DriverManager.getConnection(Parametre.getUrl(),"root","root");
 			}
 			// ouverture de la connexion
 			catch (ClassNotFoundException e)
