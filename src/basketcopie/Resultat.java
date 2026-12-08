@@ -8,6 +8,7 @@ import java.sql.Statement;
 public class Resultat {
 	String idResultat;
 	String libelle;
+	
 	public String getIdResultat() {
 		return idResultat;
 	}

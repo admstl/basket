@@ -3,7 +3,6 @@ package basketcopie;
 import Interface.LoginView;
 
 /**
- * @author mekhfi-a
  *	Démarrage du program vers la page de login
  */
 public class Program {

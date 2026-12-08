@@ -9,13 +9,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Utilisateur {
-    private int idUser;
-    private String nomUser;
-    private String prenomUser;
-    private String login;
-    private String mdp;
-    private int idRole;
-    private String libelleRole;
+    int idUser;
+    String nomUser;
+    String prenomUser;
+    String login;
+    String mdp;
+    int idRole;
+    String libelleRole;
 
     // Utilisateur actuellement connecté (null si personne)
     private static Utilisateur utilisateurConnecte = null;
@@ -38,29 +38,62 @@ public class Utilisateur {
         this.libelleRole = libelleRole;
     }
 
-    public int getIdUser() { return idUser; }
-    public void setIdUser(int idUser) { this.idUser = idUser; }
+    public int getIdUser() { 
+    	return idUser; 
+    }
+    
+    public void setIdUser(int idUser) { 
+    	this.idUser = idUser; 
+    }
 
-    public String getNomUser() { return nomUser; }
-    public void setNomUser(String nomUser) { this.nomUser = nomUser; }
+    public String getNomUser() { 
+    	return nomUser; 
+    }
+    
+    public void setNomUser(String nomUser) { 
+    	this.nomUser = nomUser; 
+    }
 
-    public String getPrenomUser() { return prenomUser; }
-    public void setPrenomUser(String prenomUser) { this.prenomUser = prenomUser; }
+    public String getPrenomUser() { 
+    	return prenomUser; 
+    }
+    
+    public void setPrenomUser(String prenomUser) { 
+    	this.prenomUser = prenomUser; 
+    }
 
-    public String getLogin() { return login; }
-    public void setLogin(String login) { this.login = login; }
+    public String getLogin() { 
+    	return login; 
+    }
+    
+    public void setLogin(String login) { 
+    	this.login = login; 
+    }
 
-    public String getMdp() { return mdp; }
-    public void setMdp(String mdp) { this.mdp = mdp; }
+    public String getMdp() {
+    	return mdp;
+    }
+    
+    public void setMdp(String mdp) {
+    	this.mdp = mdp;
+    }
 
-    public int getIdRole() { return idRole; }
-    public void setIdRole(int idRole) { this.idRole = idRole; }
-
-    public String getLibelleRole() { return libelleRole; }
-    public void setLibelleRole(String libelleRole) { this.libelleRole = libelleRole; }
-
-    // ===================== CONNEXION / RÔLES =====================
-
+    public int getIdRole() {
+    	return idRole;
+    }
+    
+    public void setIdRole(int idRole) { 
+    	this.idRole = idRole; 
+    }
+    
+    public String getLibelleRole() { 
+    	return libelleRole; 
+    }
+    
+    public void setLibelleRole(String libelleRole) {
+    	this.libelleRole = libelleRole;
+    }
+    
     /**
      * Vérifie le login et le mdp en base. Si c'est bon, l'utilisateur est mémorisé comme connecté.
      * @param login
@@ -124,8 +157,6 @@ public class Utilisateur {
     public static void deconnecter() {
         utilisateurConnecte = null;
     }
-
-    // ===================== CRUD =====================
 
     /**
      * @return la liste de tous les utilisateurs

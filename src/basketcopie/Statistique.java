@@ -4,14 +4,6 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * @author mekhfi-a
- *
- */
-/**
- * @author mekhfi-a
- *
- */
 public class Statistique {
 	String idStat;
 	Joueur idJoueur;
@@ -20,6 +12,7 @@ public class Statistique {
 	int rebonds;
 	int passe;
 	Matchs idMatch;
+	
 	public String getIdStat() {
 		return idStat;
 	}

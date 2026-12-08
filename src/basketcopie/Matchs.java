@@ -17,12 +17,12 @@ import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 
 public class Matchs {
-    private int idMatch;
-    private String adversaire;
-    private LocalDate date;
-    private Lieu idLieu;
-    private Resultat idResultat;
-    private String diffScore;
+    int idMatch;
+    String adversaire;
+    LocalDate date;
+    Lieu idLieu;
+    Resultat idResultat;
+    String diffScore;
 
     public Matchs(int idMatch, String adversaire, LocalDate date, Lieu idLieu) {
         this.idMatch = idMatch;

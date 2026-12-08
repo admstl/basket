@@ -8,6 +8,7 @@ import java.sql.Statement;
 public class Lieu {
 	String idLieu;
 	String libelle;
+	
 	public String getIdLieu() {
 		return idLieu;
 	}

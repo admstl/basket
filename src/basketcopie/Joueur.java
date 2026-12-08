@@ -9,12 +9,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Joueur {
-    private int idJoueur;
-    private String nom;
-    private String prenom;
-    private int age;
-    private int poid;
-    private int taille;
+    int idJoueur;
+    String nom;
+    String prenom;
+    int age;
+    int poid;
+    int taille;
 
     public Joueur(int idJoueur, String nom, String prenom, int age, int poid, int taille) {
         this.idJoueur = idJoueur;
