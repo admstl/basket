@@ -72,7 +72,7 @@ public class FichierTexte {
 		}
 		return ok;
 	}
-// fermeture du flux de lecture
+	// fermeture du flux de lecture
 	public void closeFileReader()
 	{
 		try

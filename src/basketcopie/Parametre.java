@@ -47,16 +47,6 @@ public class Parametre {
             listeChemin.get("cheminStats3")
         };
     }
-
-    /**
- 	 * Récupère la valeur de la clé typeDechetCSV de config.ini
- 	 * @return la valeur de la clé
- 	 */
-    public static String getTypeDechetCSV()  {
- 		lectureFichier();
- 		String valeurTypeDechet = listeChemin.get("typeDechetCSV");
- 		return valeurTypeDechet;
- 	}
     
     /**
  	 * Charge config.ini dans un dictionnaire (clé=valeur)

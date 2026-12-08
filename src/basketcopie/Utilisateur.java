@@ -131,13 +131,6 @@ public class Utilisateur {
     }
 
     /**
-     * @return l'utilisateur connecté (ou null)
-     */
-    public static Utilisateur getUtilisateurConnecte() {
-        return utilisateurConnecte;
-    }
-
-    /**
      * @return le libellé du rôle de l'utilisateur connecté (ou null)
      */
     public static String getRoleConnecte() {
@@ -149,13 +142,6 @@ public class Utilisateur {
      */
     public static int getIdRoleConnecte() {
         return utilisateurConnecte == null ? 0 : utilisateurConnecte.getIdRole();
-    }
-
-    /**
-     * Déconnecte l'utilisateur
-     */
-    public static void deconnecter() {
-        utilisateurConnecte = null;
     }
 
     /**

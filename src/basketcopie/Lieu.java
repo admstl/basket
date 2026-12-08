@@ -30,22 +30,4 @@ public class Lieu {
 	public String toString() {
 		return "Lieu [idLieu=" + idLieu + ", libelle=" + libelle + "]";
 	}
-	
-	
-	/**
-	 * Affichage du lieu en bdd
-	 */
-	public static void AfficherLieu() {
-		try {
-			Connection con = AccesBd.getInstance();
-			Statement requete = con.createStatement();
-			ResultSet resultat = requete.executeQuery("select * from lieu");
-			while (resultat.next()) {
-				System.out.println(resultat.getString(1)+" "+resultat.getString(2)+" "+resultat.getString(3)+" "+resultat.getString(4));
-			}
-		} catch (SQLException e) {
-			// TODO Auto-generated catch block
-				e.printStackTrace();
-		}
-	}
 }
