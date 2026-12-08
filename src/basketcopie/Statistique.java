@@ -71,9 +71,11 @@ public class Statistique {
                 + ", rebonds=" + rebonds + ", passe=" + passe + ", idMatch=" + idMatch + "]";
     }
 
-    /**
-     * Recupere tout les statistique en bdd et les place dans une list
-     * @return lignes
+	/**
+     * Récupère toutes les statistiques de la base de données, triées par date de match
+     * décroissante puis par points décroissants
+     * Chaque ligne contient : match, joueur, minutes, points, rebonds, passes
+     * @return la liste des lignes (vide s'il n'y en a pas ou en cas d'erreur)
      */
     public static List<Object[]> getToutesLesStats() {
         List<Object[]> lignes = new ArrayList<>();
@@ -105,8 +107,9 @@ public class Statistique {
     }
 
     /**
-     * Récupération de toutes les Moyennes Par Joueur dans une Liste
-     * @return lignes
+     * Calcule les moyennes de chaque joueur, triées par moyenne de points décroissante.
+     * Chaque ligne contient : joueur, nombre de matchs, minutes, points, rebonds, passes (moyennes).
+     * @return la liste des lignes (vide s'il n'y en a pas ou en cas d'erreur)
      */
     public static List<Object[]> getMoyennesParJoueur() {
         List<Object[]> lignes = new ArrayList<>();
@@ -141,7 +144,10 @@ public class Statistique {
     }
 
     /**
-     * @return
+     * Récupère le joueur le plus efficace de chaque match
+     * L'efficacité se calcule avec (points + rebonds + passes) / minutes jouées
+     * Chaque ligne contient : match, joueur, statistiques, efficacité
+     * @return la liste des lignes (vide s'il n'y en a pas ou en cas d'erreur)
      */
     public static List<Object[]> getMeilleurJoueurParMatch() {
         List<Object[]> lignes = new ArrayList<>();

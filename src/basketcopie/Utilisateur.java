@@ -95,7 +95,7 @@ public class Utilisateur {
     }
     
     /**
-     * Vérifie le login et le mdp en base. Si c'est bon, l'utilisateur est mémorisé comme connecté.
+     * Vérifie le login et le mdp en base. Si c'est bon, l'utilisateur est mémorisé comme connecté
      * @param login
      *      login entré par l'utilisateur
      * @param mdp

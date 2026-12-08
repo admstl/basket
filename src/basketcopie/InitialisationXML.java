@@ -4,6 +4,11 @@ import java.sql.*;
 import java.util.List;
 
 public class InitialisationXML {
+	/**
+	 * Lit les fichiers XML (joueurs, matchs et statistiques) dont les chemins sont dans config.ini
+	 * puis insère leur contenu dans la base de données
+	 * Les objets créés sont affichés dans la console
+	 */
 	public static void EnvoieVersBdd() {
 		try {
 	        Connection cn = AccesBd.getInstance();

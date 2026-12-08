@@ -15,6 +15,12 @@ import java.util.Map;
 
 public class XML {
 
+	/**
+     * Récupère le texte de la première balise portant ce nom dans un élément XML
+     * @param parent élément XML dans lequel chercher
+     * @param nomBalise nom de la balise recherchée
+     * @return le texte de la balise, ou "0" si elle n'existe pas
+     */
     private static String getValeur(Element parent, String nomBalise) {
         NodeList liste = parent.getElementsByTagName(nomBalise);
         if (liste.getLength() > 0 && liste.item(0) != null) {
@@ -22,7 +28,13 @@ public class XML {
         }
         return "0"; 
     }
-
+    
+    /**
+     * Lit le fichier XML de l'équipe et crée un joueur pour chaque balise joueur
+     * @param cheminFichier chemin du fichier XML
+     * @return la liste des joueurs
+     * @throws Exception si le fichier est introuvable ou mal formé
+     */
     public static List<Joueur> parserEquipe(String cheminFichier) throws Exception {
         List<Joueur> joueurs = new ArrayList<>();
         DocumentBuilder constructeur = DocumentBuilderFactory.newInstance().newDocumentBuilder();
@@ -48,6 +60,13 @@ public class XML {
         return joueurs;
     }
 
+    /**
+     * Lit le fichier XML des matchs et crée un match pour chaque balise match
+     * L'id du lieu est la première lettre du texte du lieu en majuscule
+     * @param cheminFichier chemin du fichier XML
+     * @return la liste des matchs
+     * @throws Exception si le fichier est introuvable ou mal formé
+     */
     public static List<Matchs> parserMatchs(String cheminFichier) throws Exception {
         List<Matchs> matchs = new ArrayList<>();
         DocumentBuilder constructeur = DocumentBuilderFactory.newInstance().newDocumentBuilder();
@@ -79,6 +98,14 @@ public class XML {
         return matchs;
     }
 
+    /**
+     * Lit le fichier XML des statistiques d'un match et crée une statistique pour chaque balise stat
+     * Chaque statistique est reliée à un joueur de la liste grâce à son nom
+     * @param cheminFichier chemin du fichier XML
+     * @param joueurs liste des joueurs connus
+     * @return la liste des statistiques
+     * @throws Exception si le fichier est mal formé ou si un joueur est inconnu
+     */
     public static List<Statistique> parserStats(String cheminFichier, List<Joueur> joueurs) throws Exception {
         Map<String, Joueur> dictionnaireJoueurs = new HashMap<>();
         for (Joueur j : joueurs) {

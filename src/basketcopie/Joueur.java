@@ -76,8 +76,8 @@ public class Joueur {
     }
 
     /**
-     * Méthode permettant de mettre tous les joueurs dans la liste
-     * @return
+     * Récupère tous les joueurs de la base de données
+     * @return la liste des joueurs
      */
     public static List<Joueur> getTousLesJoueurs() {
         List<Joueur> listeJoueurs = new ArrayList<>();
@@ -103,10 +103,9 @@ public class Joueur {
     }
 
     /**
-     * Méthode permettant d'ajouter des joueur
-     * @param j
-     * Les information du nouveau joueur a ajouter
-     * @return
+     * Ajoute un joueur dans la base de données.
+     * @param j joueur à ajouter (nom, prénom, âge, poids et taille)
+     * @return true si l'ajout a réussi, false sinon
      */
     public static boolean ajouterJoueur(Joueur j) {
         String sql = "INSERT INTO joueur(nom, prenom, age, poid, taille) VALUES(?, ?, ?, ?, ?)";

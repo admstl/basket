@@ -8,7 +8,6 @@ import Interface.LoginView;
 public class Program {
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
-		//InitialisationXML.EnvoieVersBdd();
 		LoginView.main(args);
 	}
 }

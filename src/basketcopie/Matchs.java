@@ -92,8 +92,8 @@ public class Matchs {
     }
 
     /**
-     * Récupération de tous les matchs en bdd et la mettre dans une liste match
-     * @return listeMatch
+     * Récupère tous les matchs de la base de données avec leur lieu et leur résultat.
+     * @return la liste des matchs
      */
     public static List<Matchs> getTousLesMatchs() {
         List<Matchs> listeMatch = new ArrayList<>();
@@ -127,9 +127,9 @@ public class Matchs {
         return listeMatch;
     }
     /**
-     * Insertion des données en XML dans la bdd
-     * @param fichierXml
-     * @param idMatch
+     * Lit un fichier XML de statistiques et insère chaque statistique en base pour le match donné
+     * @param fichierXml fichier XML à lire
+     * @param idMatch identifiant du match concerné
      */
     public static void importerStatsXml(File fichierXml, int idMatch) {
         String sql = "INSERT INTO statistique (idStat, idJoueur, tdJeu, point, rebonds, passe, idMatch) VALUES (?, ?, ?, ?, ?, ?, ?)";
@@ -153,7 +153,7 @@ public class Matchs {
                     int rebonds = Integer.parseInt(elem.getElementsByTagName("rebonds").item(0).getTextContent().trim());
                     int passe = Integer.parseInt(elem.getElementsByTagName("passe").item(0).getTextContent().trim());
 
-                    String idStat = "S" + idMatch + "-J" + idJoueur;
+                    String idStat = idMatch + "-" + idJoueur;
 
                     ps.setString(1, idStat);
                     ps.setInt(2, idJoueur);
@@ -171,9 +171,9 @@ public class Matchs {
     }
 
     /**
-     * Méthode permettant d'ajouter des matchs dans la bdd
-     * @param m
-     * @return false
+     * Ajoute un match dans la base de données et récupère l'id généré dans l'objet match.
+     * @param m match à ajouter
+     * @return true si l'ajout a réussi, false sinon
      */
     public static boolean ajouterMatch(Matchs m) {
         String sql = "INSERT INTO matchs (adversaire, date, idLieu, idResultat, diffScore) VALUES (?, ?, ?, ?, ?)";

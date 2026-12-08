@@ -31,8 +31,8 @@ public class Resultat {
 		return "Resultat [idResultat=" + idResultat + ", libelle=" + libelle + "]";
 	}
 	/**
-	 * Affichage des données de la table résultat en bdd
-	 * @param nomJ
+	 * Affiche dans la console toutes les lignes de la table resultat
+	 * @param nomJ non utilisé dans la méthode
 	 */
 	public static void AfficherResultat(String nomJ) {
 		try {
